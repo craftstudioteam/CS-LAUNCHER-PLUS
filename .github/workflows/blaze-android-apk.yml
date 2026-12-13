@@ -1,0 +1,83 @@
+name: BLAZE Android APK
+
+on:
+  push:
+    branches:
+      - blaze/development
+    paths:
+      - 'app_pojavlauncher/**'
+      - 'jre_lwjgl3glfw/**'
+      - 'forge_installer/**'
+      - 'arc_dns_injector/**'
+      - 'methods_injector_agent/**'
+      - 'gradle/**'
+      - '*.gradle'
+      - '*.properties'
+      - 'gradlew'
+      - '.github/workflows/blaze-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK and NDK
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;27.3.13750724"
+          yes | sdkmanager --licenses >/dev/null
+
+      - name: Prepare CI-only Firebase config when no project config is supplied
+        run: |
+          if [ ! -f app_pojavlauncher/google-services.json ]; then
+            cat > app_pojavlauncher/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "blaze-ci-placeholder",
+              "storage_bucket": "blaze-ci-placeholder.invalid"
+            },
+            "client": [{
+              "client_info": {
+                "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                "android_client_info": {
+                  "package_name": "com.cslaucher.plus.debug"
+                }
+              },
+              "api_key": [{
+                "current_key": "CI_ONLY_NOT_A_REAL_FIREBASE_KEY"
+              }]
+            }],
+            "configuration_version": "1"
+          }
+          JSON
+          fi
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build debug APK
+        run: ./gradlew :app_pojavlauncher:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLAZE-LAUNCHER-debug
+          path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
