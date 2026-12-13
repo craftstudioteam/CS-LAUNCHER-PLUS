@@ -1,30 +1,43 @@
-# BLAZE CLIENT — Fabric milestone
+# BLAZE CLIENT — versioned Fabric client
 
-Original client-side mod source for Minecraft Java Edition 1.21.4.
+BLAZE CLIENT is built as a separate Fabric JAR for each Minecraft version. A single compiled JAR is not assumed to work across every Minecraft release: Minecraft internals, mappings, Fabric Loader and Fabric API can change between versions.
 
-## Features in this milestone
+## Current implementation
+
+The checked-in source currently targets **Minecraft 1.21.4** with the dependency versions in `gradle.properties`.
+
+Features in this milestone:
 
 - BLAZE-branded in-game HUD
 - Live FPS display
 - Player XYZ coordinates
 - Settings persisted in `config/blaze-client.properties`
-- Keyboard controls:
-  - `H`: toggle the full HUD
-  - `F8`: toggle FPS
-  - `F9`: toggle coordinates
+- Rebindable controls: H (HUD), F8 (FPS), F9 (coordinates)
 
-Keys can be rebound in Minecraft's Controls menu under **BLAZE CLIENT**.
+## Build a version-specific JAR
 
-## Build
+Requires JDK 21 and internet access for Gradle dependency resolution. Use the official Fabric Maven metadata to choose a Yarn mapping, Loader and Fabric API release compatible with the exact Minecraft version.
 
-Requires JDK 21 and internet access for Gradle dependency resolution.
+From the repository root:
 
 ```sh
-gradle build
+./gradlew -p blaze-client-fabric build \
+  -Pminecraft_version=1.21.4 \
+  -Pyarn_mappings=1.21.4+build.8 \
+  -Ploader_version=0.16.10 \
+  -Pfabric_version=0.119.4+1.21.4
 ```
 
-The mod JAR is written to `build/libs/`. Install it in a Minecraft 1.21.4 Fabric instance together with Fabric Loader and Fabric API.
+Replace all four values together for another Minecraft release. The generated `fabric.mod.json` declares the exact Minecraft version used for that build, preventing the JAR from advertising blanket compatibility.
 
-## Scope
+The output is in `blaze-client-fabric/build/libs/`. Build each target into a clean workspace or clean the build directory between targets so artifacts cannot be confused.
 
-This is a real Fabric client mod module, separate from the Android launcher module. It does not replace or redistribute Minecraft. The launcher integration and packaging for the launcher's existing client installer are separate follow-up work.
+## Compatibility policy
+
+- The default, source-configured target is 1.21.4.
+- Other versions are build targets, not confirmed supported versions until their dependencies resolve, compilation succeeds, and the mod launches in that exact game version.
+- A new Minecraft release may require source/API changes; changing Gradle properties alone does not guarantee compatibility.
+- Versions without a compatible Fabric Loader/API release are not supported by this Fabric module.
+- The launcher must select an artifact whose declared Minecraft version exactly matches the selected game version. It must not silently install a nearby version's JAR.
+
+This is an original client-side mod. It does not replace or redistribute Minecraft or bypass account authentication.
