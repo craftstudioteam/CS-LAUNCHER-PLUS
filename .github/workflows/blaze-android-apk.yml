@@ -58,6 +58,39 @@ jobs:
           echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}" >> "$GITHUB_ENV"
 
+      # MobileGlues is LGPL-2.1 and is built from its upstream source for ARM64.
+      # The repository has no arm64-v8a renderer binary; without this step the
+      # launcher correctly reports that no compatible renderer is installed.
+      - name: Build ARM64 MobileGlues renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          NDK="$SDK_ROOT/ndk/27.3.13750724"
+          if [ ! -f "$NDK/build/cmake/android.toolchain.cmake" ]; then
+            echo "Android NDK 27.3.13750724 was not installed."
+            exit 1
+          fi
+          git clone https://github.com/MobileGL-Dev/MobileGlues.git /tmp/MobileGlues
+          git -C /tmp/MobileGlues checkout e341beb88fea57e9e4153d36efa0ba1333f77dc0
+          git -C /tmp/MobileGlues submodule update --init --recursive
+          cmake -S /tmp/MobileGlues/MobileGlues-cpp -B /tmp/mobileglues-arm64-build \\
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \\
+            -DANDROID_ABI=arm64-v8a \\
+            -DANDROID_PLATFORM=android-21 \\
+            -DANDROID_STL=c++_static \\
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/mobileglues-arm64-build --parallel 2
+          RENDERER="$(find /tmp/mobileglues-arm64-build -type f -name libmobileglues.so -print -quit)"
+          if [ -z "$RENDERER" ]; then
+            echo "MobileGlues build completed without producing libmobileglues.so."
+            exit 1
+          fi
+          mkdir -p app_pojavlauncher/src/main/jniLibs/arm64-v8a
+          cp "$RENDERER" app_pojavlauncher/src/main/jniLibs/arm64-v8a/libmobileglues.so
+          file app_pojavlauncher/src/main/jniLibs/arm64-v8a/libmobileglues.so
+          echo "ARM64 MobileGlues renderer staged for APK packaging."
+
       - name: Prepare CI-only Firebase config when no project config is supplied
         run: |
           if [ ! -f app_pojavlauncher/google-services.json ]; then
