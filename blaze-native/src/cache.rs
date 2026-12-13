@@ -1,4 +1,5 @@
 use rayon::prelude::*;
+use rayon::ThreadPoolBuilder;
 use sha1::{Digest, Sha1};
 use std::fs::File;
 use std::io::{BufReader, Read};
@@ -18,26 +19,64 @@ pub struct VerificationResult {
     pub actual_sha1: Option<String>,
 }
 
-/// Verify many independent game assets concurrently, using a bounded global Rayon pool.
-/// Files are streamed in 256 KiB chunks to avoid loading large assets into memory.
+/// Verify independent game assets concurrently on a bounded pool.
+/// Each file is read only once and streamed in 256 KiB chunks.
 pub fn verify_files(files: &[FileToVerify]) -> Vec<VerificationResult> {
-    files
-        .par_iter()
-        .map(|item| VerificationResult {
-            path: item.path.clone(),
-            valid: verify_one(&item.path, &item.expected_sha1),
-            actual_sha1: sha1_file(&item.path).ok(),
-        })
-        .collect()
+    let worker_count = crate::recommended_worker_count();
+    let pool = ThreadPoolBuilder::new()
+        .num_threads(worker_count)
+        .thread_name(|index| format!("blaze-hash-{index}"))
+        .build();
+
+    let verify = || {
+        files
+            .par_iter()
+            .map(|item| {
+                let actual = sha1_file(&item.path).ok();
+                let valid = actual.as_ref().map_or(false, |digest| {
+                    is_valid_digest(&item.expected_sha1)
+                        && digest.eq_ignore_ascii_case(&item.expected_sha1)
+                });
+                VerificationResult {
+                    path: item.path.clone(),
+                    valid,
+                    actual_sha1: actual,
+                }
+            })
+            .collect()
+    };
+
+    match pool {
+        Ok(pool) => pool.install(verify),
+        Err(_) => files
+            .iter()
+            .map(|item| {
+                let actual = sha1_file(&item.path).ok();
+                let valid = actual.as_ref().map_or(false, |digest| {
+                    is_valid_digest(&item.expected_sha1)
+                        && digest.eq_ignore_ascii_case(&item.expected_sha1)
+                });
+                VerificationResult {
+                    path: item.path.clone(),
+                    valid,
+                    actual_sha1: actual,
+                }
+            })
+            .collect(),
+    }
 }
 
 pub(crate) fn verify_one(path: &Path, expected: &str) -> bool {
-    if expected.len() != 40 || !expected.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+    if !is_valid_digest(expected) {
         return false;
     }
     sha1_file(path)
         .map(|actual| actual.eq_ignore_ascii_case(expected))
         .unwrap_or(false)
+}
+
+fn is_valid_digest(value: &str) -> bool {
+    value.len() == 40 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
 fn sha1_file(path: &Path) -> std::io::Result<String> {
