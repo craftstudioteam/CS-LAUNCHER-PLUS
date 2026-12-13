@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "blazeclient",
+  "version": "${version}",
+  "name": "BLAZE CLIENT",
+  "description": "An original lightweight client-side HUD and quality-of-life layer for BLAZE.",
+  "authors": ["BLAZE Team"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.blaze.client.BlazeFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
