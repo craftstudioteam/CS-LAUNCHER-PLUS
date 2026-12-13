@@ -99,8 +99,12 @@ android {
         // ── APK slimming ────────────────────────────────────────────────
         // x86 / x86_64 only exist for emulators and a handful of Chromebooks, yet they cost
         // ~60 MB of the release APK (native libs + LWJGL natives + the x86 JRE tarballs).
-        // Build with -PkeepX86=true to put them back.
-        if (!(project.findProperty("keepX86") ?: "false").toBoolean()) {
+        // Build with -PkeepX86=true (or -Pchromebook=true) to include x86/x86_64.
+        // ChromeOS devices commonly use x86_64 CPUs, so Chromebook builds must
+        // retain those native libraries and matching JRE/LWJGL assets.
+        def csChromebookBuild = (project.findProperty("chromebook") ?: "false").toBoolean()
+        def csKeepX86Build = (project.findProperty("keepX86") ?: "false").toBoolean() || csChromebookBuild
+        if (!csKeepX86Build) {
             ndk {
                 abiFilters "arm64-v8a", "armeabi-v7a"
             }
@@ -254,7 +258,8 @@ dependencies {
 // The LWJGL native bundles and the JRE tarballs ship one copy per ABI inside assets/.
 // abiFilters only trims lib/, so the asset copies are removed from the merged asset
 // folder here. Build with -PkeepX86=true to keep them.
-def csKeepX86 = (project.findProperty("keepX86") ?: "false").toBoolean()
+def csKeepX86 = (project.findProperty("keepX86") ?: "false").toBoolean() ||
+        (project.findProperty("chromebook") ?: "false").toBoolean()
 def csDroppedAssetDirs = ["x86", "x86_64"] as Set
 def csDroppedAssetFiles = ["bin-x86.tar.xz", "bin-x86_64.tar.xz"] as Set
 
