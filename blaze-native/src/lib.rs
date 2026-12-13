@@ -6,9 +6,11 @@
 
 mod cache;
 mod scheduler;
+mod texture;
 
 pub use cache::{verify_files, FileToVerify, VerificationResult};
 pub use scheduler::{recommended_worker_count, WorkScheduler};
+pub use texture::{generate_mipmaps, inspect_texture, resize_nearest, TextureInfo};
 
 use std::ffi::c_char;
 
