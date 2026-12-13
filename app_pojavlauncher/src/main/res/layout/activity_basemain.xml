@@ -44,7 +44,7 @@
 					android:layout_height="wrap_content"
 					android:layout_marginTop="16dp"
 					android:letterSpacing="0.22"
-					android:text="CS LAUNCHER PLUS"
+					android:text="BLAZE LAUNCHER"
 					android:textColor="#B9BBC4"
 					android:textSize="10sp"
 					android:textStyle="bold" />
@@ -63,7 +63,7 @@
 					android:layout_height="28dp"
 					android:layout_marginTop="14dp"
 					android:indeterminate="true"
-					android:indeterminateTint="#B9BBC4" />
+					android:indeterminateTint="#FFFF6A24" />
 
 				<TextView
 					android:layout_width="wrap_content"
