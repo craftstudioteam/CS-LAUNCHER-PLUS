@@ -260,26 +260,11 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             GLOBAL_CLIPBOARD = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             touchCharInput.setCharacterSender(new LwjglCharSender());
 
-            if(minecraftProfile.pojavRendererName != null && !minecraftProfile.pojavRendererName.isEmpty()) {
-                Log.i("RdrDebug","__P_renderer="+minecraftProfile.pojavRendererName);
+            // Use the renderer saved by the launcher's normal profile settings.
+            // Do not restore a separate custom backup: it can reapply stale renderer choices.
+            if (minecraftProfile.pojavRendererName != null
+                    && !minecraftProfile.pojavRendererName.isEmpty()) {
                 Tools.LOCAL_RENDERER = minecraftProfile.pojavRendererName;
-                if (minecraftProfile.pojavRendererName.equals("vulkan_zink")
-                        || minecraftProfile.pojavRendererName.equals("opengles3_desktopgl_zink")) {
-                    Tools.LOCAL_RENDERER = "opengles3_desktopgl_zink_kopper";
-                }
-                try {
-                    getSharedPreferences("pojav_renderer_backup", MODE_PRIVATE).edit()
-                        .putString("renderer_" + minecraftProfile.name, Tools.LOCAL_RENDERER).apply();
-                } catch (Throwable ignored) {}
-            } else {
-                try {
-                    String backup = getSharedPreferences("pojav_renderer_backup", MODE_PRIVATE)
-                        .getString("renderer_" + minecraftProfile.name, null);
-                    if (backup != null && !backup.isEmpty()) {
-                        Tools.LOCAL_RENDERER = backup;
-                        minecraftProfile.pojavRendererName = backup;
-                    }
-                } catch (Throwable ignored) {}
             }
 
             setTitle("Minecraft " + minecraftProfile.lastVersionId);
@@ -872,31 +857,32 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             assetVersion = "legacy";
        } // If this fails.. oh well.
 
-        // FIXME: Automatic detection should be based on provided hint GLFW_CONTEXT_VERSION_MAJOR and GLFW_CONTEXT_VERSION_MINOR
-        // Autoselect renderer
+        // Detect modern Minecraft from both asset metadata and the selected version ID.
+        // In particular, 1.21.11 may expose an asset index such as "1.21" rather than
+        // the older version strings handled by the original renderer selector.
+        boolean modernVersion = assetVersion.matches("\\d+")
+                || assetVersion.matches("1\\.(17|18|19|20|21)(\\..*)?")
+                || versionId.matches("1\\.(17|18|19|20|21)(\\..*)?");
+
+        // Autoselect a modern-compatible renderer when the profile has no explicit choice.
         if (Tools.LOCAL_RENDERER == null) {
-            // Preferably we could detect when it is modded and swap to zink however that would also
-            // cover optifine and vanilla+ configurations which are relatively common, degrading their
-            // experience for no reason. We will compromise with just having users do it themselves.
             Tools.LOCAL_RENDERER = "opengles2";
-            // MobileGlues becomes available post 1.17. It has superior compatibility with mods
-            // while having fairly similar performance compared to GL4ES-based forks.
-            if(assetVersion.matches("\\d+") || // Should match all digits, which is the modern assetVersioning
-               "1.17".equals(assetVersion) ||
-               "1.18".equals(assetVersion) ||
-               "1.19".equals(assetVersion) ||
-                // Angelica gives us GL3.3core on 1.7.10, it's a unique case.
-                hasMods("angelica")) Tools.LOCAL_RENDERER = "opengles_mobileglues";
+            // MobileGlues is the preferred default for modern Minecraft when packaged.
+            if (modernVersion || hasMods("angelica")) {
+                Tools.LOCAL_RENDERER = "opengles_mobileglues";
+            }
+        } else if (modernVersion && "opengles2".equals(Tools.LOCAL_RENDERER)
+                && Tools.getCompatibleRenderers(this).rendererIds.contains("opengles_mobileglues")) {
+            // Older profiles may have persisted GLES2 as their default. Modern
+            // Minecraft needs the modern renderer path, so migrate that default.
+            Log.i("BLAZE_RENDERER", "Migrating legacy GLES2 profile to MobileGlues for " + versionId);
+            Tools.LOCAL_RENDERER = "opengles_mobileglues";
         }
         if(!Tools.checkRendererCompatible(this, Tools.LOCAL_RENDERER)) {
             Tools.RenderersList renderersList = Tools.getCompatibleRenderers(this);
             if (renderersList.rendererIds.isEmpty()) {
                 throw new IllegalStateException("No compatible renderer libraries are installed");
             }
-            boolean modernVersion = assetVersion.matches("\\d+")
-                    || "1.17".equals(assetVersion) || "1.18".equals(assetVersion)
-                    || "1.19".equals(assetVersion) || "1.20".equals(assetVersion)
-                    || "1.21".equals(assetVersion);
             String safeRenderer = null;
             if (modernVersion && renderersList.rendererIds.contains("opengles_mobileglues"))
                 safeRenderer = "opengles_mobileglues";
@@ -911,6 +897,19 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             Tools.LOCAL_RENDERER = safeRenderer;
             runOnUiThread(() -> Toast.makeText(this, R.string.autorendererselectfailed, Toast.LENGTH_LONG).show());
             Tools.releaseRenderersCache();
+        }
+
+        // Keep a concise renderer fingerprint in the game log for Chromebook diagnostics.
+        try {
+            File rendererLib = new File(Tools.NATIVE_LIB_DIR, "libmobileglues.so");
+            Log.i("BLAZE_RENDERER", "version=" + versionId
+                    + " assets=" + assetVersion
+                    + " selected=" + Tools.LOCAL_RENDERER
+                    + " nativeDir=" + Tools.NATIVE_LIB_DIR
+                    + " mobilegluesPresent=" + rendererLib.isFile()
+                    + " compatible=" + Tools.getCompatibleRenderers(this).rendererIds);
+        } catch (Throwable diagnosticError) {
+            Log.w("BLAZE_RENDERER", "Unable to collect renderer diagnostics", diagnosticError);
         }
 
         // MCL-3732 Mitigation

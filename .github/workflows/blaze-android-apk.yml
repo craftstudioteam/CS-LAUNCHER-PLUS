@@ -1,0 +1,156 @@
+name: BLAZE Android APK
+
+on:
+  push:
+    branches:
+      - blaze/development
+    paths:
+      - 'app_pojavlauncher/**'
+      - 'jre_lwjgl3glfw/**'
+      - 'forge_installer/**'
+      - 'arc_dns_injector/**'
+      - 'methods_injector_agent/**'
+      - 'gradle/**'
+      - '*.gradle'
+      - '*.properties'
+      - 'gradlew'
+      - '.github/workflows/blaze-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # GitHub's Ubuntu runner image already includes the Android SDK.
+      # Avoid setup-android's legacy "sdkmanager tools" install, which now fails
+      # because that obsolete package is no longer published by Google.
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          if [ ! -x "$SDKMANAGER" ]; then
+            echo "Android sdkmanager not found on this runner."
+            echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+            exit 1
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platforms;android-34" "build-tools;34.0.0" "ndk;27.3.13750724"
+          echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}" >> "$GITHUB_ENV"
+
+      # MobileGlues is LGPL-2.1 and is built from its upstream source for ARM64.
+      # The repository has no arm64-v8a renderer binary; without this step the
+      # launcher correctly reports that no compatible renderer is installed.
+      - name: Build ARM64 MobileGlues renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          NDK="$SDK_ROOT/ndk/27.3.13750724"
+          if [ ! -f "$NDK/build/cmake/android.toolchain.cmake" ]; then
+            echo "Android NDK 27.3.13750724 was not installed."
+            exit 1
+          fi
+          git clone https://github.com/MobileGL-Dev/MobileGlues.git /tmp/MobileGlues
+          git -C /tmp/MobileGlues checkout e341beb88fea57e9e4153d36efa0ba1333f77dc0
+          git -C /tmp/MobileGlues submodule update --init --recursive
+          cmake -S /tmp/MobileGlues/MobileGlues-cpp -B /tmp/mobileglues-arm64-build \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-21 \
+            -DANDROID_STL=c++_static \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/mobileglues-arm64-build --parallel 2
+          RENDERER="$(find /tmp/mobileglues-arm64-build -type f -name libmobileglues.so -print -quit)"
+          if [ -z "$RENDERER" ]; then
+            echo "MobileGlues build completed without producing libmobileglues.so."
+            exit 1
+          fi
+          mkdir -p app_pojavlauncher/src/main/jniLibs/arm64-v8a
+          cp "$RENDERER" app_pojavlauncher/src/main/jniLibs/arm64-v8a/libmobileglues.so
+          file app_pojavlauncher/src/main/jniLibs/arm64-v8a/libmobileglues.so
+          echo "ARM64 MobileGlues renderer staged for APK packaging."
+
+      # The ARM64 LWJGL bridge and OpenAL runtime are separate from the
+      # renderer. Pin the upstream PojavLauncher source revision so the APK
+      # contains the JNI libraries required by Minecraft 1.21.x.
+      - name: Package ARM64 LWJGL and OpenAL native libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          UPSTREAM_SHA="b12ad048157b3aa255d078c235dd4571e1900309"
+          SOURCE="https://raw.githubusercontent.com/PojavLauncherTeam/PojavLauncher/$UPSTREAM_SHA/app_pojavlauncher/src/main/jniLibs/arm64-v8a"
+          DEST="app_pojavlauncher/src/main/jniLibs/arm64-v8a"
+          mkdir -p "$DEST"
+          for library in \
+            liblwjgl.so \
+            liblwjgl_nanovg.so \
+            liblwjgl_opengl.so \
+            liblwjgl_stb.so \
+            liblwjgl_tinyfd.so \
+            libopenal.so; do
+            curl --fail --location --retry 3 "$SOURCE/$library" --output "$DEST/$library"
+            readelf -h "$DEST/$library" | grep -q "AArch64"
+            test -s "$DEST/$library"
+            echo "Verified ARM64 native: $library ($(stat -c%s "$DEST/$library") bytes)"
+          done
+
+      - name: Prepare CI-only Firebase config when no project config is supplied
+        run: |
+          if [ ! -f app_pojavlauncher/google-services.json ]; then
+            cat > app_pojavlauncher/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "blaze-ci-placeholder",
+              "storage_bucket": "blaze-ci-placeholder.invalid"
+            },
+            "client": [{
+              "client_info": {
+                "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                "android_client_info": {
+                  "package_name": "com.cslaucher.plus.debug"
+                }
+              },
+              "api_key": [{
+                "current_key": "CI_ONLY_NOT_A_REAL_FIREBASE_KEY"
+              }]
+            }],
+            "configuration_version": "1"
+          }
+          JSON
+          fi
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build debug APK
+        run: ./gradlew :app_pojavlauncher:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLAZE-LAUNCHER-debug
+          path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

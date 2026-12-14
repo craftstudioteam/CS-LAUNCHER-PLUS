@@ -21,7 +21,7 @@ public final class CsLinks {
     /** Same invite as {@code AboutFragment}. */
     public static final String DISCORD = "https://discord.gg/bpgYQMA59D";
     /** Same channel as {@code CsClientPromoDialog}. */
-    public static final String YOUTUBE = "https://youtube.com/@craft-studio-official";
+    public static final String YOUTUBE = "https://youtube.com/@blaze_launcher";
     public static final String WEBSITE = "https://cs-launchel.vercel.app/";
     public static final String GITHUB = "https://github.com/craftstudioteam";
 
