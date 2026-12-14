@@ -91,6 +91,30 @@ jobs:
           file app_pojavlauncher/src/main/jniLibs/arm64-v8a/libmobileglues.so
           echo "ARM64 MobileGlues renderer staged for APK packaging."
 
+      # The ARM64 LWJGL bridge and OpenAL runtime are separate from the
+      # renderer. Pin the upstream PojavLauncher source revision so the APK
+      # contains the JNI libraries required by Minecraft 1.21.x.
+      - name: Package ARM64 LWJGL and OpenAL native libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          UPSTREAM_SHA="b12ad048157b3aa255d078c235dd4571e1900309"
+          SOURCE="https://raw.githubusercontent.com/PojavLauncherTeam/PojavLauncher/$UPSTREAM_SHA/app_pojavlauncher/src/main/jniLibs/arm64-v8a"
+          DEST="app_pojavlauncher/src/main/jniLibs/arm64-v8a"
+          mkdir -p "$DEST"
+          for library in \
+            liblwjgl.so \
+            liblwjgl_nanovg.so \
+            liblwjgl_opengl.so \
+            liblwjgl_stb.so \
+            liblwjgl_tinyfd.so \
+            libopenal.so; do
+            curl --fail --location --retry 3 "$SOURCE/$library" --output "$DEST/$library"
+            readelf -h "$DEST/$library" | grep -q "AArch64"
+            test -s "$DEST/$library"
+            echo "Verified ARM64 native: $library ($(stat -c%s "$DEST/$library") bytes)"
+          done
+
       - name: Prepare CI-only Firebase config when no project config is supplied
         run: |
           if [ ! -f app_pojavlauncher/google-services.json ]; then
