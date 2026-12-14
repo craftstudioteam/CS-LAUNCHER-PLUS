@@ -132,7 +132,9 @@ public class AsyncAssetManager {
             if (!shouldUpdate) {
                 File nativesTargetDir = new File(rootDir, pathToLwjglNatives);
                 File sentinelFile = new File(nativesTargetDir, "liblwjgl.so");
-                if (!nativesTargetDir.isDirectory() || !sentinelFile.exists() || sentinelFile.length() == 0) {
+                File openAlFile = new File(nativesTargetDir, "libopenal.so");
+                if (!nativesTargetDir.isDirectory() || !sentinelFile.exists() || sentinelFile.length() == 0
+                        || ("arm64-v8a".equals(sArch) && (!openAlFile.isFile() || openAlFile.length() == 0))) {
                     Log.w("UnpackLwjgl", lwjglVer + " natives directory is missing or corrupt, forcing re-extraction...");
                     shouldUpdate = true;
                 }
@@ -141,9 +143,42 @@ public class AsyncAssetManager {
             if (shouldUpdate) {
                 Log.i("UnpackLwjgl", lwjglVer + " was installed manually, or does not exist, unpacking new...");
                 String[] fileList = am.list("components/" + pathToLwjglNatives);
-                for (String fileName : fileList) {
-                    Tools.copyAssetFile(ctx, "components/" + pathToLwjglNatives + "/" + fileName, rootDir + "/" + pathToLwjglNatives, true);
+                if (fileList != null) {
+                    for (String fileName : fileList) {
+                        Tools.copyAssetFile(ctx, "components/" + pathToLwjglNatives + "/" + fileName, rootDir + "/" + pathToLwjglNatives, true);
+                    }
                 }
+
+                // Some APK builds package the Android LWJGL bridge and OpenAL in
+                // jniLibs rather than assets. Stage those packaged libraries into
+                // LWJGL's private search directory as a fallback. This is required
+                // on ARM64 because LWJGL is explicitly pointed at this directory.
+                File nativesTargetDir = new File(rootDir, pathToLwjglNatives);
+                FileUtils.forceMkdir(nativesTargetDir);
+                File packagedNativeDir = new File(ctx.getApplicationInfo().nativeLibraryDir);
+                File[] packagedNatives = packagedNativeDir.listFiles();
+                if (packagedNatives != null) {
+                    for (File nativeFile : packagedNatives) {
+                        if (nativeFile.isFile() && nativeFile.getName().endsWith(".so")) {
+                            File targetFile = new File(nativesTargetDir, nativeFile.getName());
+                            if (!targetFile.isFile() || targetFile.length() != nativeFile.length()) {
+                                FileUtils.copyFile(nativeFile, targetFile);
+                            }
+                        }
+                    }
+                }
+
+                if ("arm64-v8a".equals(sArch)) {
+                    String[] requiredArm64Natives = {"liblwjgl.so", "libopenal.so"};
+                    for (String requiredName : requiredArm64Natives) {
+                        File requiredFile = new File(nativesTargetDir, requiredName);
+                        if (!requiredFile.isFile() || requiredFile.length() == 0) {
+                            throw new IOException("Missing ARM64 LWJGL native " + requiredName
+                                    + ". Ensure it is packaged under jniLibs/arm64-v8a.");
+                        }
+                    }
+                }
+
                 // After extraction, update the version file so future checks are faster
                 try (InputStream is = am.open("components/lwjgl3/" + lwjglVer + "/version")) {
                     String versionContent = Tools.read(is);
