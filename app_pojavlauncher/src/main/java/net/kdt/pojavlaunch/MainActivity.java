@@ -871,6 +871,12 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             if (modernVersion || hasMods("angelica")) {
                 Tools.LOCAL_RENDERER = "opengles_mobileglues";
             }
+        } else if (modernVersion && "opengles2".equals(Tools.LOCAL_RENDERER)
+                && Tools.getCompatibleRenderers(this).rendererIds.contains("opengles_mobileglues")) {
+            // Older profiles may have persisted GLES2 as their default. Modern
+            // Minecraft needs the modern renderer path, so migrate that default.
+            Log.i("BLAZE_RENDERER", "Migrating legacy GLES2 profile to MobileGlues for " + versionId);
+            Tools.LOCAL_RENDERER = "opengles_mobileglues";
         }
         if(!Tools.checkRendererCompatible(this, Tools.LOCAL_RENDERER)) {
             Tools.RenderersList renderersList = Tools.getCompatibleRenderers(this);
@@ -891,6 +897,19 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             Tools.LOCAL_RENDERER = safeRenderer;
             runOnUiThread(() -> Toast.makeText(this, R.string.autorendererselectfailed, Toast.LENGTH_LONG).show());
             Tools.releaseRenderersCache();
+        }
+
+        // Keep a concise renderer fingerprint in the game log for Chromebook diagnostics.
+        try {
+            File rendererLib = new File(Tools.NATIVE_LIB_DIR, "libmobileglues.so");
+            Log.i("BLAZE_RENDERER", "version=" + versionId
+                    + " assets=" + assetVersion
+                    + " selected=" + Tools.LOCAL_RENDERER
+                    + " nativeDir=" + Tools.NATIVE_LIB_DIR
+                    + " mobilegluesPresent=" + rendererLib.isFile()
+                    + " compatible=" + Tools.getCompatibleRenderers(this).rendererIds);
+        } catch (Throwable diagnosticError) {
+            Log.w("BLAZE_RENDERER", "Unable to collect renderer diagnostics", diagnosticError);
         }
 
         // MCL-3732 Mitigation
