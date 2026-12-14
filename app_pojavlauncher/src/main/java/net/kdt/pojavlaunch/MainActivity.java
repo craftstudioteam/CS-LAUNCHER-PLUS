@@ -857,31 +857,26 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             assetVersion = "legacy";
        } // If this fails.. oh well.
 
-        // FIXME: Automatic detection should be based on provided hint GLFW_CONTEXT_VERSION_MAJOR and GLFW_CONTEXT_VERSION_MINOR
-        // Autoselect renderer
+        // Detect modern Minecraft from both asset metadata and the selected version ID.
+        // In particular, 1.21.11 may expose an asset index such as "1.21" rather than
+        // the older version strings handled by the original renderer selector.
+        boolean modernVersion = assetVersion.matches("\\d+")
+                || assetVersion.matches("1\\.(17|18|19|20|21)(\\..*)?")
+                || versionId.matches("1\\.(17|18|19|20|21)(\\..*)?");
+
+        // Autoselect a modern-compatible renderer when the profile has no explicit choice.
         if (Tools.LOCAL_RENDERER == null) {
-            // Preferably we could detect when it is modded and swap to zink however that would also
-            // cover optifine and vanilla+ configurations which are relatively common, degrading their
-            // experience for no reason. We will compromise with just having users do it themselves.
             Tools.LOCAL_RENDERER = "opengles2";
-            // MobileGlues becomes available post 1.17. It has superior compatibility with mods
-            // while having fairly similar performance compared to GL4ES-based forks.
-            if(assetVersion.matches("\\d+") || // Should match all digits, which is the modern assetVersioning
-               "1.17".equals(assetVersion) ||
-               "1.18".equals(assetVersion) ||
-               "1.19".equals(assetVersion) ||
-                // Angelica gives us GL3.3core on 1.7.10, it's a unique case.
-                hasMods("angelica")) Tools.LOCAL_RENDERER = "opengles_mobileglues";
+            // MobileGlues is the preferred default for modern Minecraft when packaged.
+            if (modernVersion || hasMods("angelica")) {
+                Tools.LOCAL_RENDERER = "opengles_mobileglues";
+            }
         }
         if(!Tools.checkRendererCompatible(this, Tools.LOCAL_RENDERER)) {
             Tools.RenderersList renderersList = Tools.getCompatibleRenderers(this);
             if (renderersList.rendererIds.isEmpty()) {
                 throw new IllegalStateException("No compatible renderer libraries are installed");
             }
-            boolean modernVersion = assetVersion.matches("\\d+")
-                    || "1.17".equals(assetVersion) || "1.18".equals(assetVersion)
-                    || "1.19".equals(assetVersion) || "1.20".equals(assetVersion)
-                    || "1.21".equals(assetVersion);
             String safeRenderer = null;
             if (modernVersion && renderersList.rendererIds.contains("opengles_mobileglues"))
                 safeRenderer = "opengles_mobileglues";
