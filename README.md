@@ -1,191 +1,267 @@
 <div align="center">
 
-<img src="assets/readme/logo.png" alt="CS Launcher Plus" width="140">
+<img src="assets/readme/logo.png" alt="CS Launcher Plus" width="136" />
 
 # CS Launcher Plus
 
-**Minecraft: Java Edition on Android — fast, modern, and now with two engines.**
+**Minecraft: Java Edition on Android — Dual Engines, VulkanMod Ready, Social & Ad-Free.**
 
-<sub>by CRAFT STUDIO</sub>
+<sub>Crafted by <b>CRAFT STUDIO</b></sub>
 
-<br>
+<br />
 
-<a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/latest"><img src="https://img.shields.io/github/v/release/craftstudioteam/CS-LAUNCHER-PLUS?style=for-the-badge&label=Latest&color=C6C6CE" alt="Latest release"></a>
-&nbsp;
-<a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases"><img src="https://img.shields.io/github/downloads/craftstudioteam/CS-LAUNCHER-PLUS/total?style=for-the-badge&color=2ea043" alt="Downloads"></a>
-&nbsp;
-<img src="https://img.shields.io/badge/Android-5.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 5.0+">
-&nbsp;
-<img src="https://img.shields.io/badge/License-LGPL--3.0%20%2B%20MIT-6e7681?style=for-the-badge" alt="License">
+<p>
+  <a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/tag/v1.7.0">
+    <img src="https://img.shields.io/github/v/release/craftstudioteam/CS-LAUNCHER-PLUS?style=for-the-badge&label=RELEASE&color=111827&labelColor=0b0f19" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases">
+    <img src="https://img.shields.io/github/downloads/craftstudioteam/CS-LAUNCHER-PLUS/total?style=for-the-badge&label=DOWNLOADS&color=16a34a&labelColor=0b0f19" alt="Total Downloads" />
+  </a>
+  <img src="https://img.shields.io/badge/ANDROID-5.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white&labelColor=0b0f19" alt="Android 5.0+" />
+  <img src="https://img.shields.io/badge/MINECRAFT-UP%20TO%2026.4.1-2563eb?style=for-the-badge&labelColor=0b0f19" alt="Minecraft up to 26.4.1" />
+  <img src="https://img.shields.io/badge/ADS-NONE-22c55e?style=for-the-badge&labelColor=0b0f19" alt="Ad-Free" />
+</p>
 
-<br><br>
+<p>
+  <a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/download/v1.7.0/CS-Launcher-Plus-1.7-64bit.apk">
+    <img src="https://img.shields.io/badge/DOWNLOAD%2064--BIT-180.6%20MB-2563eb?style=for-the-badge&logo=github&logoColor=white" alt="Download 64-bit APK" />
+  </a>
+  <a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/download/v1.7.0/CS-Launcher-Plus-1.7-32bit-arm32-v7a.apk">
+    <img src="https://img.shields.io/badge/DOWNLOAD%2032--BIT-74.6%20MB-334155?style=for-the-badge&logo=android&logoColor=white" alt="Download 32-bit APK" />
+  </a>
+  <a href="https://discord.gg/dmteYqZZyY">
+    <img src="https://img.shields.io/badge/DISCORD-COMMUNITY-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
+  </a>
+  <a href="https://youtube.com/@craft-studio-official">
+    <img src="https://img.shields.io/badge/YOUTUBE-CRAFT%20STUDIO-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" />
+  </a>
+  <a href="https://official.craftstudios.site">
+    <img src="https://img.shields.io/badge/WEBSITE-CRAFTSTUDIOS.SITE-18181b?style=for-the-badge" alt="Website" />
+  </a>
+</p>
 
-<a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Latest%20Release-1f6feb?style=for-the-badge&logo=github&logoColor=white" alt="Download APK"></a>
-&nbsp;
-<a href="https://discord.gg/dmteYqZZyY"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-&nbsp;
-<a href="https://youtube.com/@craft-studio-official"><img src="https://img.shields.io/badge/YouTube-Craft%20Studio-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-&nbsp;
-<a href="https://official.craftstudios.site"><img src="https://img.shields.io/badge/Website-craftstudios.site-16161A?style=for-the-badge" alt="Website"></a>
+<p>
+  <a href="#whats-new-in-v170"><b>What's New</b></a> &nbsp;·&nbsp;
+  <a href="#features"><b>Features</b></a> &nbsp;·&nbsp;
+  <a href="#screenshots"><b>Screenshots</b></a> &nbsp;·&nbsp;
+  <a href="#downloads"><b>Downloads</b></a> &nbsp;·&nbsp;
+  <a href="#compatibility"><b>Compatibility</b></a> &nbsp;·&nbsp;
+  <a href="#faq--troubleshooting"><b>FAQ</b></a> &nbsp;·&nbsp;
+  <a href="#legal--privacy"><b>Legal</b></a>
+</p>
 
-<br><br>
+<br />
 
-<img src="assets/readme/screenshots/home.png" alt="CS Launcher Plus — home" width="100%">
+<img src="assets/readme/screenshots/home.png" alt="CS Launcher Plus Home Screen" width="100%" />
 
 </div>
 
 ---
 
-## What is CS Launcher Plus?
-
-CS Launcher Plus lets you play **Minecraft: Java Edition** on your Android phone or tablet — every
-version from the earliest alphas to the newest **26.x** snapshots, with Forge, Fabric, NeoForge, Quilt,
-OptiFine, shaders, resource packs and modpacks from Modrinth and CurseForge.
-
-Version **1.6** is the biggest update so far: a second game engine written in Rust, a built-in friends
-system, one-tap multiplayer hosting and voice chat — all inside the launcher you already know.
-
-> You need your own Minecraft: Java Edition account to play online. CS Launcher Plus is not affiliated
-> with Mojang Studios or Microsoft and ships none of their code or assets.
+> [!IMPORTANT]
+> **v1.7.0 is live.** All major bugs are resolved, **Minecraft `26.3`, `26.4`, and `26.4.1`** are working, **VulkanMod** is fully working, the **Friend System & UI** have been overhauled with **Voice Calling**, all **ads are removed**, and performance has been significantly boosted.
 
 ---
 
-## What's new in 1.6
+## Overview
 
-### CS Rust Edition — a second engine
+**CS Launcher Plus** brings **Minecraft: Java Edition** to Android phones and tablets — from classic releases like `1.8.9` all the way through **`26.3`, `26.4`, and `26.4.1`**. It ships with mod loader support (`Fabric`, `Forge`, `NeoForge`, `Quilt`, `OptiFine`), built-in `Modrinth` and `CurseForge` content management, dual engines (Java + Rust Edition), social features, and voice calling in a single ad-free app.
 
-<img src="assets/readme/screenshots/cs-rust-edition.png" alt="CS Rust Edition" width="100%">
+> [!NOTE]
+> You need your own Minecraft: Java Edition account to play online. CS Launcher Plus is an independent project by Craft Studio and is not affiliated with Mojang Studios or Microsoft.
 
-**CS Rust Edition** (shown in the app as **CS Engine — Powered by Craft Studio**) is a complete Minecraft
-Java 26.3 client rewritten in Rust and rendered with Vulkan. No Java runtime, no translation layers,
-far less memory — it starts in seconds and runs smoothly on phones that struggle with the Java engine.
+---
 
-- Pick it when you create a profile: **Java engine** or **CS Rust Edition**, side by side.
-- Same CS controls, cursor, keyboard and settings in both engines.
-- Sandboxed `.hmod` mods, shaders and resource packs, a built-in mod browser.
-- Craft Studio title screen, loading screen and in-game menu with your 3D skin.
-- Android 9+ · 64-bit (arm64). Source: [craftstudioteam/cs-rust-edition-](https://github.com/craftstudioteam/cs-rust-edition-) (MIT).
+## What's New in v1.7.0
 
-### CS Friends
+| Category | Summary |
+| :--- | :--- |
+| **Stability & Bug Fixes** | Fixed startup crashes, JNI logger aborts, control layout corruption issues, and stability bugs reported in earlier builds. |
+| **Latest Minecraft Support** | **Minecraft `26.3`, `26.4`, and `26.4.1`** are now supported and working. |
+| **VulkanMod Ready** | Fixed rendering and driver compatibility so **VulkanMod** runs cleanly and reliably. |
+| **Friend System & UI Overhaul** | Redesigned Friend UI with a cleaner dark layout, **Global Chat** with GIF support, numeric Friend IDs, and shareable invite links. |
+| **Voice Call System** | Added built-in voice calling with CS Friends directly inside the launcher and while playing. |
+| **Ad-Free Experience** | Removed all ads completely across the launcher. |
+| **Performance Boost** | Major speed and responsiveness improvements: tuned JVM GC profiles, shader caching, faster startup, and smoother UI animations. |
 
-<img src="assets/readme/screenshots/friends.png" alt="CS Friends" width="100%">
+---
 
-A friends system that lives in the launcher **and** in the game.
+## Features
 
-- Create a free CS username and password (only needed for friends; a local account is enough to play).
-- Friend requests, online status, direct messages and a notification bell next to your account.
-- **Invites that work**: a friend hosts a world, you get a 🟢 *Join World* card, tap, and the launcher
-  installs the right version, starts the game and joins automatically.
-- Skin sharing between friends; chat bubbles above players in CS Rust Edition.
-- The launcher and the engine each have their own friends panel with the same features.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Profiles &amp; Mod Loaders</h3>
+      Create isolated instances for any version from classic <code>1.8.9</code> to <code>26.4.1</code> with <b>Vanilla</b>, <b>Fabric</b>, <b>Forge</b>, <b>NeoForge</b>, <b>Quilt</b>, and <b>OptiFine</b>. Per-profile RAM, Java runtime, renderer, and file manager included.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Dual Engine Architecture</h3>
+      Run standard <b>Minecraft: Java Edition</b> with full mod support, or launch the lightweight <b>CS Rust Edition</b> engine designed for fast startup and mobile efficiency.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>VulkanMod &amp; Modern Renderers</h3>
+      Choose between <b>Auto</b>, <b>MobileGlues</b>, <b>Zink (Turnip)</b>, <b>LTW</b>, <b>Freedreno</b>, and <b>GL4ES</b>. VulkanMod and modern Sodium-based packs are tuned for smooth gameplay on supported GPUs.
+    </td>
+    <td width="50%" valign="top">
+      <h3>CS Friends &amp; Global Chat</h3>
+      Redesigned dark Friend UI featuring online presence, 8-digit numeric Friend IDs, one-tap world invites, player heads, shareable invite links, and <b>Global Chat</b> with GIF support.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Built-in Voice Calling</h3>
+      Call your CS Friends directly from the launcher or while playing in-game — powered by low-latency voice signaling shared across CS Launcher editions.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Controls &amp; Customization</h3>
+      Full touch control editor with <b>Normal</b> and <b>Bedrock-style</b> preset switching, physical keyboard/mouse/controller support, and clean in-game screen recording without HUD overlays.
+    </td>
+  </tr>
+</table>
 
-### CS Multiplayer — host from your phone
+---
 
-<img src="assets/readme/screenshots/multiplayer.png" alt="CS Multiplayer" width="100%">
+## Architecture at a Glance
 
-- **Host a world** with one tap. Your singleplayer world becomes a public server through the free
-  **e4mc** relay — no port forwarding, no VPN, no PC.
-- Works in both engines; host sees a guest list and can kick a guest.
-- Join a friend's host straight from an invite, or share the address with anyone.
-- Server icon for your hosted world; Discord Rich Presence shows the server you are on.
-
-### Built-in Voice Chat
-
-- Push-to-talk / open mic voice chat inside the game, no extra app.
-- Password-protected **voice groups** with invites and per-player mute — the same model as
-  Simple Voice Chat servers.
-
-### Everything else in 1.6
-
-| Area | What changed |
-|:--|:--|
-| **Renderers** | New **CSGE** renderer (Craft Studio Graphics Engine, a MobileGlues build with 26.3 shader fixes) next to Holy GL4ES, LTW, MobileGlues, Zink and Virgl. Per-renderer icons and a redesigned renderer picker. |
-| **Cursor** | Your own in-game pointer: any image, click point, size — for both engines. |
-| **Controls** | CS Control System on both engines; keybinds page; cursor behaves like PojavLauncher. |
-| **Accounts** | Local accounts by default; Microsoft, Ely.by and custom Yggdrasil servers (authlib-injector) with one-field "Add auth server". Animated account creation, Steve as default skin, skin editor. |
-| **Profiles** | New create-profile flow (engine choice, every loader version listed, Horizon install inside the same flow), edit profile with "Open folder", per-profile icons, home shortcuts that start the game directly. |
-| **Content** | Mod/modpack/shader/resource-pack browser (Modrinth + CurseForge), OptiFine profiles, Thorium recommended-mod card, native mods pipeline for CS Rust Edition. |
-| **Play** | "Downloading" only when something really downloads, rocket "Launching" animation, auto download + start, crash post-mortem with fixes. |
-| **Play Time & Discord** | Redesigned Play Time page (both engines count). Discord Rich Presence: home, launching, menu, world, LAN or server with the profile's icon; link/unlink optional. |
-| **Settings** | New Settings hub with uniform cards; redesigned sub-pages; Storage (scoped or default) front and centre; Updates → **Update to Pro**. |
-| **Languages** | English, Hinglish, Hindi and ten more. |
-| **Polish** | Premium dark design system, smooth animations everywhere, first-launch terms and tutorial, About page with full credits and licenses. |
+```mermaid
+flowchart LR
+    A["CS Launcher Plus v1.7.0"] --> B["Java Engine (1.8.9 - 26.4.1)"]
+    A --> C["CS Rust Edition Engine"]
+    A --> D["Social &amp; Voice Layer"]
+    B --> B1["Fabric / Forge / NeoForge / Quilt"]
+    B --> B2["VulkanMod / Zink / MobileGlues / GL4ES"]
+    D --> D1["Friends &amp; Numeric IDs"]
+    D --> D2["Global Chat &amp; GIFs"]
+    D --> D3["In-App &amp; In-Game Voice Calls"]
+```
 
 ---
 
 ## Screenshots
 
-| Home | Create profile |
-|:--:|:--:|
-| <img src="assets/readme/screenshots/home.png" width="100%"> | <img src="assets/readme/screenshots/create-profile.png" width="100%"> |
-
-| Friends | Host a world |
-|:--:|:--:|
-| <img src="assets/readme/screenshots/friends.png" width="100%"> | <img src="assets/readme/screenshots/multiplayer.png" width="100%"> |
-
-| CS Rust Edition in game | Settings |
-|:--:|:--:|
-| <img src="assets/readme/screenshots/cs-rust-edition.png" width="100%"> | <img src="assets/readme/screenshots/settings.png" width="100%"> |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/readme/screenshots/home.png" alt="Home Screen" width="100%" /><br />
+      <sub><b>Home Dashboard</b> — Quick play, profiles, and status</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/readme/screenshots/cs-rust-edition.png" alt="CS Rust Edition" width="100%" /><br />
+      <sub><b>CS Rust Edition</b> — Lightweight second engine</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/readme/screenshots/friends.png" alt="CS Friends UI" width="100%" /><br />
+      <sub><b>Friends &amp; Social</b> — Redesigned UI, chat, and voice calls</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/readme/screenshots/multiplayer.png" alt="Multiplayer Hosting" width="100%" /><br />
+      <sub><b>Multiplayer</b> — One-tap world hosting and invites</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/readme/screenshots/create-profile.png" alt="Create Profile" width="100%" /><br />
+      <sub><b>Profile Creator</b> — Any version and loader in seconds</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/readme/screenshots/settings.png" alt="Settings" width="100%" /><br />
+      <sub><b>Settings</b> — Performance profiles, renderers, and themes</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Install
+## Downloads
 
-1. Download `CS-Launcher-Plus-release.apk` from the
-   [latest release](https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/latest).
-2. Allow installs from your browser / file manager if Android asks.
-3. Open the launcher, accept the terms, add an account (local is fine) and press **PLAY**.
+Get the official **v1.7.0** release directly from GitHub:
 
-**Requirements**
+| Build | Architecture | Size | Recommended For | Download |
+| :--- | :--- | :---: | :--- | :---: |
+| **CS Launcher Plus 1.7 (Signed)** | `arm64-v8a` (64-bit) | `180.6 MB` | **Modern Android phones (Android 10–16)** | [Download](https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/download/v1.7.0/CS-Launcher-Plus-1.7-64bit.apk) |
+| **CS Launcher Plus 1.7 (32-bit)** | `armeabi-v7a` (32-bit) | `74.6 MB` | Legacy 32-bit phones only | [Download](https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/download/v1.7.0/CS-Launcher-Plus-1.7-32bit-arm32-v7a.apk) |
 
-| | Java engine | CS Rust Edition |
-|:--|:--|:--|
-| Android | 5.0+ | 9.0+ |
-| CPU | arm64, arm32, x86_64 | arm64 |
-| RAM | 2 GB (4 GB for mods / 1.17+) | 2 GB |
-| Storage | ~1 GB + game files | ~300 MB + game files |
+> [!TIP]
+> Not sure which APK to pick? Almost every phone released in the last 6+ years is **64-bit (`arm64-v8a`)**. Installing the 32-bit APK on a 64-bit-only phone will display *"There was a problem while parsing the package."*
 
 ---
 
 ## Compatibility
 
-- **Game versions:** rd-132211 → 26.x snapshots (Java engine); 26.3 (CS Rust Edition).
-- **Mod loaders (Java engine):** Forge, NeoForge, Fabric, Quilt, OptiFine.
-- **CS Rust Edition** runs sandboxed `.hmod` mods only — Fabric/Forge/NeoForge Java mods do **not** run on it.
-- **Servers:** any Java Edition server; hosted worlds via e4mc. Third-party clients may be disallowed by
-  some servers' rules — check before you join.
+| Minecraft Version | Status | Recommended Renderer | Notes |
+| :--- | :---: | :--- | :--- |
+| **`26.3`, `26.4`, `26.4.1`** | Working | `Auto` / `Zink` / `MobileGlues` | VulkanMod 100% working on compatible GPUs |
+| **`1.21.x`** | Working | `Auto` / `MobileGlues` / `Zink` | Sodium &amp; performance mods supported |
+| **`1.17.x – 1.20.x`** | Working | `MobileGlues` / `LTW` / `Zink` | Fabric, Forge, NeoForge, Quilt supported |
+| **`1.8.9 – 1.16.5`** | Working | `GL4ES` | Classic Forge &amp; OptiFine support |
+
+### System Requirements
+
+| Requirement | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **OS** | Android 5.0+ (API 21) | Android 10–16 (64-bit) |
+| **RAM** | 3 GB | 6 GB or more |
+| **Storage** | 2 GB free | 5 GB+ free (for mods &amp; assets) |
+| **GPU** | OpenGL ES 3.0 | Adreno 6xx+ / Vulkan 1.3 capable |
+
+---
+
+## FAQ &amp; Troubleshooting
+
+<details>
+<summary><b>"There was a problem while parsing the package"</b></summary>
+<br />
+You downloaded the <b>32-bit (<code>arm32-v7a</code>)</b> APK on a 64-bit-only phone. Uninstall/delete it and install <a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/download/v1.7.0/CS-Launcher-Plus-1.7-64bit.apk"><b>CS-Launcher-Plus-1.7-64bit.apk</b></a> instead.
+</details>
+
+<details>
+<summary><b>Which renderer should I choose for best FPS?</b></summary>
+<br />
+Keep Renderer on <b>Auto</b> for automatic selection. If you encounter driver quirks on a specific device, try switching to <b>MobileGlues</b> (modern versions), <b>Zink</b> (Adreno GPUs with Turnip / VulkanMod), or <b>GL4ES</b> (Minecraft 1.16.5 and older).
+</details>
+
+<details>
+<summary><b>How do I switch between Normal and Bedrock touch controls?</b></summary>
+<br />
+Open <b>Control Customization</b>, open the editor menu, and choose <b>Normal</b> or <b>Bedrock</b> preset. You can customize every button from there or import layouts from the Controls Browser.
+</details>
+
+<details>
+<summary><b>Where do I report a bug or crash?</b></summary>
+<br />
+Share your <code>latestcrash.txt</code> or <code>latestlog.txt</code> (found under <code>Android/data/com.craftstudio.cslauncher/files/</code>) in our <a href="https://discord.gg/dmteYqZZyY">Discord server</a> or open a GitHub issue with your phone model, Android version, and Minecraft version.
+</details>
 
 ---
 
 ## Community
 
-- **Discord:** <https://discord.gg/dmteYqZZyY> — support, Pro upgrade, announcements
-- **YouTube:** <https://youtube.com/@craft-studio-official> — tutorials and showcases
-- **Website:** <https://official.craftstudios.site>
-- **Issues:** use the GitHub issue tracker of this repository; share logs with the in-app **Share log** button.
+<div align="center">
+
+<a href="https://discord.gg/dmteYqZZyY"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+&nbsp;
+<a href="https://youtube.com/@craft-studio-official"><img src="https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
+&nbsp;
+<a href="https://official.craftstudios.site"><img src="https://img.shields.io/badge/Website-official.craftstudios.site-18181b?style=for-the-badge" alt="Website" /></a>
+
+</div>
 
 ---
 
-## License and credits
+## Legal &amp; Privacy
 
-CS Launcher Plus is free software under the **GNU LGPL v3**, a fork of the
-[PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) family
-([Amethyst](https://github.com/AngelAuraMC/Amethyst-Android)).
-**CS Rust Edition** is **MIT** licensed, derived from [Horizon](https://github.com/horizon-rust/horizon)
-by Ludovic Marie and the Horizon contributors and [Horizon Android](https://github.com/Vasysik/horizon-android)
-by Vasysik; Craft Studio's changes are published under the same license at
-[craftstudioteam/cs-rust-edition-](https://github.com/craftstudioteam/cs-rust-edition-).
-
-Every bundled component, author and license is listed in the app under **About › Legal › Open source
-notices**, and in `NOTICE` / `assets/licenses` in this repository. Highlights: OpenJDK (GPL-2.0+CE),
-LWJGL (BSD-3), GLFW / SDL3 (zlib), Holy GL4ES, Mesa/Zink (MIT), LTW (LGPL-3), MobileGlues / CSGE (LGPL-2.1),
-wgpu, winit, e4mc (MIT/Apache-2.0), authlib-injector (AGPL-3, separate program).
-
-Minecraft is a trademark of Mojang Synergies AB / Microsoft. "Craft Studio", "CS Launcher Plus",
-"CS Engine" and "CS Rust Edition" are Craft Studio's. Privacy policy: in the app (About › Privacy
-policy) and in `PRIVACY_POLICY_en` / `PRIVACY_POLICY_hi`.
+- **License:** Distributed under [`LGPL-3.0`](LICENSE) — see [`NOTICE`](NOTICE) for third-party attributions.
+- **Privacy Policy:** [English](PRIVACY_POLICY_en) · [Hindi](PRIVACY_POLICY_hi) · [Google Play](GPLAY_PRIVACY_POLICY)
+- **Data Removal:** [dataremoval.md](dataremoval.md)
 
 <div align="center">
-<br>
-<sub>Made with ❤ by CRAFT STUDIO and the open source community.</sub>
+
+<br />
+
+<sub>Built by <b>Craft Studio</b> · Made for Android players worldwide</sub>
+
 </div>
